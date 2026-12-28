@@ -10,7 +10,7 @@ This plugin connects AI agents to RADAAR's MCP server, enabling social media man
 
 ```
 radaar/
-├── plugin.json                             # Plugin manifest (v26.12.28)
+├── plugin.json                             # Plugin manifest (v26.12.30)
 ├── mcp.json                                # MCP server config (streamable-http)
 ├── skills/
 │   ├── subscription-management/SKILL.md    # Subscriptions, brands, channels, team, settings, user profile

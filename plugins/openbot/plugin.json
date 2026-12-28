@@ -6,7 +6,7 @@
   "category": "automation",
   "creatorName": "RADAAR",
   "iconUrl": "https://marketing.radaar.io/assets/radaar-io-icon.webp",
-  "version": "26.12.28",
+  "version": "26.12.30",
   "prompts": [
     { "id": "prompt-week", "text": "Which posts are scheduled for this week?" },
     { "id": "prompt-draft", "text": "Draft a LinkedIn and X post about our new release, but do not schedule it." },

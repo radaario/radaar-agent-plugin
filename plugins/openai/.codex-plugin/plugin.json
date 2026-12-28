@@ -23,7 +23,7 @@
   },
   "name": "radaar-io",
   "skills": "./skills",
-  "version": "26.12.28",
+  "version": "26.12.30",
   "review": {
     "test_cases": {
       "positive": [
