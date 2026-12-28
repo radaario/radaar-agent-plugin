@@ -82,7 +82,7 @@ async function ensureInit(cfg: PluginConfig): Promise<void> {
     params: {
       protocolVersion: "2025-03-26",
       capabilities: {},
-      clientInfo: { name: "radaar-openclaw", version: "26.12.28" },
+      clientInfo: { name: "radaar-openclaw", version: "26.12.28.2" },
     },
   });
   const headers: Record<string, string> = {
