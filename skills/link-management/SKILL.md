@@ -15,9 +15,12 @@ Use RADAAR's URL shortener to create trackable short links for social media.
 ## Available Tools
 
 - `utilities_url_shortener_links_list` — List all shortened URLs. Supports pagination and search.
+- `utilities_url_shortener_link_get` — Get the details of one short link by `link_key`.
 - `utilities_url_shortener_link_create` — Create a short link. Options: `custom_domain_key` (DEFAULT or a custom domain key), `custom_suffix` (custom slug), `name` (label).
 - `utilities_url_shortener_link_update` — Update URL, name, domain, or suffix.
 - `utilities_url_shortener_link_delete` — Permanently delete a short link (stops redirecting immediately).
+
+Short URLs have the format `https://rdar.li/{short_code || custom_suffix}`, or `{custom_domain.url}/{short_code || custom_suffix}` when the link uses a custom domain.
 
 ## Workflow
 

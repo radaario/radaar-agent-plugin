@@ -15,7 +15,8 @@ Use RADAAR's unified inbox to manage all social media conversations in one place
 ## Available Tools
 
 ### Conversations
-- `inbox_conversations_list` — List conversations with filters: folder (all, pending, favorited, archived, muted, replied, deleted), types (message, sms, post, comment, review, mention), channels, priority (1=Urgent to 5=Not Important), labels, assigned users, date range, search.
+- `inbox_conversations_list` — List conversations with filters: folder (all, pending, favorited, archived, muted, replied, deleted), types (message, sms, post, comment, review, mention), channels, priority (1=Urgent to 5=Not Important), labels, assigned users, replied by, followers, date range, sort, search.
+- `inbox_conversation_get` — Get the details of one conversation by `conversation_key`.
 - `inbox_conversation_update` — Update priority, labels, assigned users, followers, sentiment rate (1=Positive, 0=Neutral, -1=Negative), is_reviewed, is_favorited, is_muted, status (0=Inbox, -1=Archived, -2=Deleted).
 - `inbox_conversation_delete_permanently` — Permanently delete a conversation (irreversible).
 
@@ -25,7 +26,8 @@ Use RADAAR's unified inbox to manage all social media conversations in one place
 - `inbox_conversation_message_update` — Like/unlike (`is_liked`, requires `ch_can_like`), hide/unhide (`is_hided`, requires `ch_can_hide`), or delete (`is_deleted`, requires `ch_can_delete`).
 
 ### Contacts
-- `inbox_contacts_list` — List contacts with filters: folder (all, touched, untouched, favorited, blocked, deleted), channels, labels, order_by (name, received_at), search.
+- `inbox_contacts_list` — List contacts with filters: folder (all, touched, untouched, favorited, blocked, deleted), channels, labels, order_by (name, received_at), sort, search.
+- `inbox_contact_get` — Get the details of one contact by `contact_key`.
 - `inbox_contact_update` — Update labels, is_favorited, is_blocked (requires `ch_can_block`), is_deleted.
 
 ## Workflow

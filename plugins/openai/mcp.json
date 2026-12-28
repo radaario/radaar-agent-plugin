@@ -1,0 +1,25 @@
+
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "RADAAR": {
+      "type": "streamable-http",
+      "url": "https://mcp.radaar.io",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "provided",
+              "clientId": "OAUTH_20_CLIENT_FOR_CHATGPT_COM_PLUGIN",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "authorizationUrl": "https://mcp.radaar.io/oauth/authorize",
+            "tokenUrl": "https://mcp.radaar.io/oauth/token",
+            "baseScopes": ["read", "write"]
+          }
+        }
+      }
+    }
+  }
+}

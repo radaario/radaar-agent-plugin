@@ -29,18 +29,24 @@ Then add your API key:
 
 ## Tools
 
-94 tools across 8 categories, all forwarded to RADAAR's MCP server:
+135 tools across 10 categories, all forwarded to RADAAR's MCP server:
 
 | Category | Examples |
 |---|---|
-| **Account & Settings** | `subscriptions_list`, `settings_channels_list`, `settings_members_list` |
-| **Publishing** | `publishing_scheduler_post_create`, `publishing_scheduler_post_schedule`, `publishing_pool_content_create` |
+| **Subscriptions & User** | `subscriptions_list`, `subscription_get`, `user_profile_get` |
+| **Settings** | `settings_channels_list`, `settings_members_list`, `settings_integrations_list` |
+| **Publishing** | `publishing_scheduler_post_create`, `publishing_scheduler_post_update`, `publishing_scheduler_post_schedule`, `publishing_pool_content_create`, `publishing_streams_posts_list` |
+| **Discover** | `publishing_discover_rss_feeds_search`, `publishing_discover_youtube_search`, `publishing_discover_quotes_search` |
 | **Analytics** | `analytics_boards_list`, `analytics_data_get` |
 | **Inbox** | `inbox_conversations_list`, `inbox_conversation_message_send` |
 | **Monitoring** | `monitoring_query_create`, `monitoring_results_list` |
 | **Link Management** | `utilities_url_shortener_link_create` |
-| **Content Tools** | `publishing_utilities_hashtags_search`, `utilities_stock_library_search_images`, `utilities_ai_assistant_image_generate` |
-| **Task Management** | `task_manager_board_create`, `task_manager_card_create` |
+| **Content Tools** | `publishing_utilities_hashtags_search`, `utilities_stock_library_search_images`, `utilities_ai_tools_image_generation_start`, `utilities_ai_tools_video_generation_start`, `utilities_url_metadata_fetch` |
+| **Task Management & Support** | `task_manager_board_create`, `task_manager_card_create`, `utilities_support_knowledge_base_get` |
+
+`subscriptions_list` only returns subscriptions whose plan includes MCP. AI image generation is
+asynchronous: `utilities_ai_tools_image_generation_start` returns a `job_id`, then call
+`utilities_ai_tools_image_generation_check` until the job is `COMPLETED` or `FAILED`.
 
 ### Typical workflow
 
@@ -48,9 +54,10 @@ Then add your API key:
 2. `settings_channels_list` — see connected social channels.
 3. `publishing_utilities_best_times_to_post_list_according_to_timezone` — find optimal posting times by timezone.
 4. `publishing_utilities_best_times_to_post_list_according_to_channel` — find optimal posting times by channel.
-5. `publishing_scheduler_post_create` — create a draft post.
-6. `publishing_scheduler_post_media_file_upload` — attach media.
-7. `publishing_scheduler_post_schedule` — schedule it.
+5. `publishing_scheduler_post_create` — create a draft post (`publish_at`, `content_type`).
+6. `publishing_scheduler_post_update` — set channels, caption, and per-platform variations.
+7. `publishing_scheduler_post_media_file_upload` — attach media.
+8. `publishing_scheduler_post_schedule` — schedule it.
 
 ## Architecture
 

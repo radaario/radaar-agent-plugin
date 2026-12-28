@@ -14,8 +14,11 @@ Use RADAAR's analytics tools to measure social media performance and generate in
 ## Available Tools
 
 - `analytics_boards_list` — List analytics boards. Requires `type`: `CHANNEL` (pre-built per-channel dashboards) or `CUSTOM` (user-created dashboards).
+- `analytics_board_get` — Get the details of one board. Requires `type` and `board_key`.
 - `analytics_sections_list` — List sections/tabs within a board. Requires `board_key` and `board_type`.
+- `analytics_section_get` — Get the details of one section. Requires `board_key`, `board_type`, and `section_key`.
 - `analytics_widgets_list` — List widgets (charts, metrics) within a section. Requires `board_key`, `board_type`, and `section_key`.
+- `analytics_widget_get` — Get the details of one widget. Requires `board_key`, `board_type`, `section_key`, and `widget_key`.
 - `analytics_data_get` — Fetch actual data for a widget. Requires `board_key`, `board_type`, `section_key`, `widget_key`, and `date_range`.
 
 ## Date Range Options

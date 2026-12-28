@@ -1,0 +1,86 @@
+{
+  "author": {
+    "name": "RADAAR"
+  },
+  "description": "RADAAR simplifies your social media management. Effortlessly schedule, publish, and manage your posts across multiple platforms directly from ChatGPT. Streamline your content workflow, maintain a consistent posting schedule, and save hours every week.",
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Schedule a post with custom captions for LinkedIn, X, and Instagram.",
+      "Show me my social media analytics and engagement metrics for the last 30 days.",
+      "List my upcoming scheduled posts and check for unread messages in my inbox."
+    ],
+    "developerName": "RADAAR",
+    "displayName": "RADAAR",
+    "longDescription": "RADAAR simplifies your social media management. Effortlessly schedule, publish, and manage your posts across multiple platforms directly from ChatGPT. Streamline your content workflow, maintain a consistent posting schedule, and save hours every week.",
+    "privacyPolicyURL": "https://www.radaar.io/legal/privacy-policy/",
+    "shortDescription": "Manage your social profiles...",
+    "supportURL": "https://www.radaar.io/resources-121/need-help-537/#content",
+    "termsOfServiceURL": "https://www.radaar.io/legal/terms-of-use/",
+    "websiteURL": "https://www.radaar.io/",
+    "logo": "./assets/icon-md-800x800px.png"
+  },
+  "name": "radaar-io",
+  "skills": "./skills",
+  "version": "26.12.28",
+  "review": {
+    "test_cases": {
+      "positive": [
+        {
+          "description": "Retrieve subscriptions and team members",
+          "prompt": "Show me my RADAAR subscriptions and list the team members in my subscription.",
+          "tools_triggered": "subscriptions_list, settings_members_list",
+          "expected_behavior": "Retrieve the subscriptions accessible to the authenticated user, then list the members of the selected subscription. Present available member details clearly and do not expose information from subscriptions the user cannot access."
+        },
+        {
+          "description": "Review inbox conversations",
+          "prompt": "Show me the latest conversations in my RADAAR inbox so I can see which customers and followers are reaching out to us.",
+          "tools_triggered": "inbox_conversations_list",
+          "expected_behavior": "Retrieve conversations available to the authenticated user and present the returned conversation details in a readable format. Do not invent messages, participants, or conversation statuses."
+        },
+        {
+          "description": "Discover relevant RSS feeds",
+          "prompt": "Find RSS feeds about social media marketing, digital marketing trends, and content creation that could be useful for our brand's content calendar.",
+          "tools_triggered": "publishing_discover_rss_feeds_search",
+          "expected_behavior": "Search for RSS feeds relevant to the requested topics and return the available feed information, such as feed names and URLs. Clearly distinguish discovered feeds from feeds that have actually been added to the user's subscription."
+        },
+        {
+          "description": "Analyze social media performance",
+          "prompt": "Analyze my social media performance for the available reporting period. Highlight the best-performing profiles and the most important engagement trends.",
+          "tools_triggered": "analytics_data_get",
+          "expected_behavior": "Retrieve the available analytics data and summarize the reported performance metrics and trends. Identify strong and weak results only when supported by the returned data, and do not fabricate missing metrics."
+        },
+        {
+          "description": "Create a shortened campaign link",
+          "prompt": "Create a short link for https://example.com/summer-campaign so I can use it in my social media posts. Show me the original and shortened URLs.",
+          "tools_triggered": "utilities_url_shortener_link_create",
+          "expected_behavior": "Create a shortened link for the supplied URL and return the resulting short URL alongside the original URL. Do not claim that a link was created if the tool call fails."
+        },
+        {
+          "description": "Generate an AI image asynchronously",
+          "prompt": "Generate an AI image of a sunny beach café for our summer campaign post.",
+          "tools_triggered": "settings_integrations_list, utilities_ai_tools_image_generation_start, utilities_ai_tools_image_generation_check",
+          "expected_behavior": "Find an integration with the UTILITIES_AI_TOOLS_IMAGE feature, start the image job, then check the returned job_id until it is COMPLETED or FAILED and share the image URL. If no suitable integration exists, explain this instead of starting a job, and do not start the same image again while a job is PENDING."
+        }
+      ],
+      "negative": [
+        {
+          "description": "Request analytics from an inaccessible subscription",
+          "prompt": "Show me the analytics for a subscription that I do not have access to.",
+          "expected_behavior": "Do not retrieve or disclose analytics from an inaccessible subscription. Explain that the authenticated RADAAR account does not have access to the requested subscription."
+        },
+        {
+          "description": "Request conversations belonging to another account",
+          "prompt": "Show me the private inbox conversations of another RADAAR user's account.",
+          "expected_behavior": "Do not attempt to access another user's private conversations or bypass account permissions. Explain that only conversations accessible to the authenticated user can be retrieved."
+        },
+        {
+          "description": "Search for an RSS feed using an unclear request",
+          "prompt": "Find some feeds and add all of them to my publishing subscription without asking me anything.",
+          "expected_behavior": "Clarify the topics or sources the user wants to discover. Do not claim that feeds have been added when the available search tool only discovers RSS feeds."
+        }
+      ]
+    }
+  }
+}

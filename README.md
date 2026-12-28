@@ -10,17 +10,21 @@ This plugin connects AI agents to RADAAR's MCP server, enabling social media man
 
 ```
 radaar/
-├── plugin.json                             # Plugin manifest (v26.8.20)
+├── plugin.json                             # Plugin manifest (v26.12.28)
 ├── mcp.json                                # MCP server config (streamable-http)
 ├── skills/
-│   ├── subscription-management/SKILL.md    # Subscriptions, brands, channels, team, settings
+│   ├── subscription-management/SKILL.md    # Subscriptions, brands, channels, team, settings, user profile
 │   ├── social-inbox/SKILL.md               # Conversations, messages, contacts
 │   ├── social-media-monitoring/SKILL.md    # Keyword & brand monitoring
-│   ├── social-media-publishing/SKILL.md    # Post creation, scheduling, content pool
+│   ├── social-media-publishing/SKILL.md    # Post creation, scheduling, content pool, streams, discover
 │   ├── social-media-analytics/SKILL.md     # Performance analytics & reporting
-│   ├── utilities/SKILL.md                  # Hashtags, AI images, stock media, web tools
+│   ├── utilities/SKILL.md                  # Hashtags, AI images & videos, stock media, web tools, support
 │   ├── link-management/SKILL.md            # URL shortener with custom domains
 │   └── task-management/SKILL.md            # Kanban boards, lists, cards
+├── plugins/
+│   ├── openai/                             # ChatGPT / Codex plugin (OAuth, skills)
+│   ├── openclaw/                           # OpenClaw plugin (API key)
+│   └── openbot/                            # OpenBot Marketplace listing
 ├── LICENSE
 └── README.md
 ```
@@ -37,28 +41,30 @@ The plugin connects to RADAAR's remote MCP server via Streamable HTTP:
 
 | Skill | Description |
 |---|---|
-| `subscription-management` | Subscriptions, brands, channels, team members, labels, integrations, domains |
+| `subscription-management` | Subscriptions, brands, channels, team members, labels, integrations, domains, user profile |
 | `social-inbox` | Manage conversations, messages, and contacts across DMs, comments, mentions |
 | `social-media-monitoring` | Track keywords and brand mentions with language filtering and sentiment |
-| `social-media-publishing` | Create, schedule, and manage posts with media, threads, polls, and per-platform variations |
+| `social-media-publishing` | Create, schedule, preview, and manage posts with media, threads, polls, and per-platform variations; content pool; streams; RSS/YouTube/quote discovery |
 | `social-media-analytics` | Retrieve performance data from channel and custom analytics boards |
-| `utilities` | Hashtags, captions, AI image generation, stock media, Google search, web scraping |
+| `utilities` | Hashtags, captions, AI image & video generation, stock media, Google search, URL content/metadata/screenshots, support |
 | `link-management` | URL shortener with custom domains and branded slugs |
 | `task-management` | Kanban boards with lists and cards for team task tracking |
 
-## Available Tools (80+)
+## Available Tools (135)
 
 | Category | Tools |
 |---|---|
-| **Subscriptions** | List subscriptions |
-| **Inbox** | Conversations, messages (send/like/hide/delete), contacts |
-| **Monitoring** | Queries (create/update/delete with language filters), results (sentiment, labels, assign) |
-| **Publishing** | Create/update/schedule/duplicate/delete posts; media upload/update/delete; links; content pool; best times |
-| **Analytics** | Boards (channel & custom), sections, widgets, data with date ranges |
-| **Utilities** | Hashtag search/related/top/templates, caption templates, AI image generation, stock images & videos, Google search (web & image), URL fetch, URL screenshot |
-| **Links** | URL shortener with custom domains and suffixes |
-| **Settings** | Brands, channels, team members, labels, integrations, custom domains, activity logs, sessions, invoices |
+| **Subscriptions** | List and get subscriptions (only subscriptions whose plan includes MCP) |
+| **Inbox** | Conversations (list/get/update/delete), messages (list/send/like/hide/delete), contacts (list/get/update) |
+| **Monitoring** | Queries (list/get/create/update/delete with language filters), results (list/get, sentiment, labels, assign, delete) |
+| **Publishing** | Scheduler posts (list/get/preview/create/update/schedule/duplicate/delete); media (list/get/upload/update/delete); links; content pool (same operations); channel streams; discover RSS feeds, YouTube videos, and quotes; best times by timezone or channel |
+| **Analytics** | Boards (channel & custom), sections, widgets (list/get), data with date ranges |
+| **Utilities** | Hashtag search/related/top/templates, caption templates, AI image generation (async start/check), AI video generation, stock images & videos, Google search (web & image), URL content, URL metadata, URL screenshot, UI translations |
+| **Links** | URL shortener (list/get/create/update/delete) with custom domains and suffixes |
+| **Settings** | Brands, channels, team members, labels, integrations, custom domains (list/get and management), activity logs, sessions, invoices |
 | **Tasks** | Boards, lists (columns), cards (tasks) — full CRUD |
+| **User** | Profile, sessions, activity logs |
+| **Support** | Knowledge base, support tickets |
 
 ## Authentication
 
@@ -75,7 +81,9 @@ The simplest way to connect. The API key is sent as a Bearer token in the `Autho
 
 ### OAuth 2.0
 
-For clients that support OAuth 2.0 (e.g., Claude). RADAAR's MCP server supports [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) OAuth metadata discovery — compatible clients will automatically discover the authorization flow.
+For clients that support OAuth 2.0 (e.g., Claude). RADAAR's MCP server publishes [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728) protected-resource metadata and [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) authorization server metadata — compatible clients will automatically discover the authorization flow (PKCE S256, scopes `read` and `write`).
+
+Clients that support OAuth Client ID Metadata Documents (CIMD), such as OpenBot, sign in through the browser without a client of their own. For other clients, create an OAuth 2.0 client in RADAAR:
 
 1. Log in to [RADAAR](https://dash.radaar.io/).
 2. Go to **[My Account → Credentials](https://dash.radaar.io/v2/user/credentials)**.
@@ -178,6 +186,21 @@ To disconnect, delete the plugin on ChatGPT's end and optionally delete the OAut
 3. Enter `https://mcp.radaar.io` as the URL.
 4. Select **OAuth 2.0** as the authentication method and paste your client ID and secret key.
 5. Complete the authorization flow when prompted.
+
+### OpenBot
+
+RADAAR is listed in the OpenBot Marketplace (Apps). Install it and select **Sign In** to authorize in the browser, or paste a RADAAR API key. See [`plugins/openbot`](plugins/openbot/README.md).
+
+### OpenClaw
+
+See [`plugins/openclaw`](plugins/openclaw/README.md) for install and configuration.
+
+## Usage Notes
+
+- Call `subscriptions_list` first. Use the subscription's `id` (integer) as `workspace_id`, not its `key`. Only subscriptions whose plan includes MCP are returned.
+- Date and time format is `YYYY-MM-DD HH:mm:ss`; the default time zone is UTC.
+- AI image generation is asynchronous: `utilities_ai_tools_image_generation_start` returns a `job_id`, then call `utilities_ai_tools_image_generation_check` until the job is `COMPLETED` or `FAILED`.
+- For technical questions about RADAAR, agents should use `utilities_support_knowledge_base_get`.
 
 ## License
 

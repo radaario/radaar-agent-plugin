@@ -16,12 +16,14 @@ Use RADAAR's monitoring tools to track keywords, brand mentions, and industry tr
 
 ### Monitoring Queries
 - `monitoring_queries_list` — List all monitoring queries. Supports search filtering.
+- `monitoring_query_get` — Get the details of one query by `query_key`.
 - `monitoring_query_create` — Create a new query with keyword, channel keys, optional excluded/banned keywords, and language filter (en, tr, de, fr, es, it, nl, ru, zh, iw, ko).
 - `monitoring_query_update` — Update keyword, channels, exclusions, banned words, or languages.
 - `monitoring_query_delete` — Delete a query. Optional `with_results` flag to also delete associated results.
 
 ### Monitoring Results
-- `monitoring_results_list` — List results with filters: folder (all, pending, favorited, archived, deleted), queries, channels, labels, assigned users, date range, search.
+- `monitoring_results_list` — List results with filters: folder (all, pending, favorited, archived, deleted), queries, channels, labels, assigned users, date range, sort, search.
+- `monitoring_result_get` — Get the details of one result by `result_key`.
 - `monitoring_result_update` — Update labels, assigned users, sentiment rate (1=Positive, 0=Neutral, -1=Negative), is_reviewed, is_favorited, is_muted, status (0=Inbox, -1=Archived, -2=Deleted).
 - `monitoring_result_delete_permanently` — Permanently delete a result (irreversible).
 
