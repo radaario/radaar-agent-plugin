@@ -2,6 +2,7 @@
   "id": "radaar",
   "name": "RADAAR",
   "description": "Social media management from OpenClaw — publish, schedule, analyze, manage inbox, monitor keywords, generate AI images and videos, shorten links, manage tasks, and more via RADAAR.",
+  "icon": "https://marketing.radaar.io/assets/radaar-io-icon.webp",
   "version": "26.12.28",
   "configSchema": {
     "type": "object",
