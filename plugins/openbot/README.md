@@ -5,9 +5,9 @@
 Upstream it lives at `marketplace/plugin-catalog/plugins/radaario/plugin.json`.
 
 - **Server:** `https://mcp.radaar.io` (`http` transport)
-- **Auth:** `link` flow (browser sign-in; RADAAR reads OpenBot's client metadata document,
-  `https://openbot.run/oauth/mcp-client.json`) and `key` flow (RADAAR API key sent as
-  `Authorization: Bearer <key>`).
+- **Auth:** `key` flow (RADAAR API key sent as `Authorization: Bearer <key>`). For a browser sign-in,
+  users enter the client ID `OAUTH_20_CLIENT_FOR_OPENBOT_RUN_PLUGIN` in the server's Sign-in app
+  section in OpenBot (callback `http://127.0.0.1:28417/mcp-auth`, no secret).
 
 ## Updating the listing
 

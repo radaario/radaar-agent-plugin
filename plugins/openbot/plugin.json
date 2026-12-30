@@ -2,7 +2,7 @@
   "slug": "radaario",
   "name": "RADAAR",
   "tagline": "Social media management",
-  "description": "RADAAR lets agents draft, schedule and publish posts across the connected social media channels, keep reusable posts in a content pool, read and answer inbox conversations, track brand mentions, and read analytics for each channel. Agents can also find content ideas from RSS feeds, YouTube, quotes, hashtags and stock media, generate AI images and videos, and manage RADAAR brands, team members, labels, short links and task boards. Only RADAAR subscriptions whose plan includes MCP are available. Sign in to your RADAAR account through the browser, or paste an API key from My Account > Credentials in RADAAR. Agents can publish a post or send a message immediately, so review each action before you approve it.",
+  "description": "RADAAR lets agents draft, schedule, and publish posts across connected social media channels, manage reusable posts in content pools, read and reply to inbox conversations, track brand mentions, and review channel analytics. Agents can also source content ideas from RSS feeds, YouTube, quotes, hashtags, and stock media, generate AI images and videos, and manage RADAAR subscriptions, team members, labels, short links, and task boards. Access requires a RADAAR subscription on a plan that includes MCP, and users connect via the server's Sign In flow.",
   "category": "automation",
   "creatorName": "RADAAR",
   "iconUrl": "https://marketing.radaar.io/assets/radaar-io-icon.webp",
@@ -19,30 +19,14 @@
     {
       "id": "radaar-io-mcp-server",
       "name": "RADAAR",
-      "description": "Publishing, content pool, inbox, monitoring, analytics, AI media, links and tasks, over RADAAR's MCP server with browser sign-in or an API key.",
+      "description": "Manage social media publishing, content pools, unified inbox conversations, monitoring, analytics, AI media generation, links, and tasks through RADAAR's MCP server.",
       "iconUrl": "https://marketing.radaar.io/assets/radaar-io-icon.webp",
       "server": {
-        "name": "radaario",
+        "name": "RADAAR",
         "transport": "http",
         "url": "https://mcp.radaar.io",
         "auth": [
-          { "id": "radaar-io-oauth-20-client", "kind": "link", "label": "Sign In" },
-          {
-            "id": "radaar-io-api-key",
-            "kind": "key",
-            "label": "API key",
-            "fields": [
-              {
-                "id": "api-key",
-                "label": "API key",
-                "header": "Authorization",
-                "prefix": "Bearer ",
-                "hint": "In RADAAR, open My Account > Credentials, select New and create an API Key."
-              }
-            ],
-            "docsUrl": "https://dash.radaar.io/v2/user/credentials",
-            "docsLabel": "Create a key"
-          }
+          { "id": "radaar-io-oauth-20-client", "kind": "link", "label": "Sign In" }
         ]
       }
     }
