@@ -25,9 +25,7 @@
         "name": "RADAAR",
         "transport": "http",
         "url": "https://mcp.radaar.io",
-        "auth": [
-          { "id": "radaar-io-oauth-20-client", "kind": "link", "label": "Sign In" }
-        ]
+        "auth": [{ "id": "radaar-io-oauth-20-client", "kind": "link", "label": "Sign In" }]
       }
     }
   ],
